@@ -596,7 +596,6 @@ p.desc {
     display: block;
     height: var(--rail-h);
     width: auto;
-    max-width: min(78vw, 600px);
     object-fit: cover;
     object-position: top center;
     border-radius: 4px;
