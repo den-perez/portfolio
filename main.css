@@ -484,6 +484,14 @@ p.desc {
     --tone: var(--print);
 }
 
+.tone-app {
+    --tone: var(--free);
+}
+
+.tone-personal {
+    --tone: var(--retail);
+}
+
 .piece-intro {
     display: flex;
     flex-direction: column;
