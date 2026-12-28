@@ -749,7 +749,7 @@ p.desc {
     min-width: 0;
 }
 
-/* the two 3D pieces: tall posters with the text beside them */
+/* the 3D pieces: tall posters with the text beside them, then one widescreen card */
 .video-grid--feature {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-bottom: clamp(36px, 5vw, 64px);
@@ -764,6 +764,15 @@ p.desc {
 
 .video-grid--feature .video-embed {
     aspect-ratio: 9 / 16;
+}
+
+.video-grid--feature .video-card--wide {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+}
+
+.video-grid--feature .video-card--wide .video-embed {
+    aspect-ratio: 16 / 9;
 }
 
 .video-grid--feature .video-meta h3 {
@@ -1688,6 +1697,10 @@ footer .lede {
         align-items: start;
         align-content: start;
         gap: 0;
+    }
+
+    .video-grid--feature .video-card--wide {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
