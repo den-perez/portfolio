@@ -290,6 +290,29 @@ if (heroClock && !reduceMotion) {
     requestAnimationFrame(tick);
 }
 
+// Hero monitor: cut between recent work. With reduced motion, only the first slide shows.
+const slides = [...document.querySelectorAll('.preview-slide')];
+const previewToggle = document.querySelector('.preview-toggle');
+
+if (slides.length > 1 && previewToggle && !reduceMotion) {
+    let current = 0;
+    let timer = null;
+    const cut = () => {
+        slides[current].classList.remove('is-on');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('is-on');
+    };
+    const setPlaying = playing => {
+        clearInterval(timer);
+        timer = playing ? setInterval(cut, 4000) : null;
+        previewToggle.textContent = playing ? 'Pause' : 'Play';
+        previewToggle.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} the work preview`);
+    };
+    previewToggle.addEventListener('click', () => setPlaying(!timer));
+    previewToggle.hidden = false;
+    setPlaying(true);
+}
+
 // Scroll-in animation: headings wipe in, frames and cards arrive in sequence, the career timeline builds.
 if (!reduceMotion && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('anim');
