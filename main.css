@@ -187,9 +187,11 @@ header {
 .monitor {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     align-items: center;
+    gap: clamp(24px, 3vw, 44px);
     min-height: clamp(330px, 60vh, 640px);
-    padding: clamp(64px, 9vw, 120px) clamp(28px, 9vw, 130px);
+    padding: clamp(64px, 9vw, 120px) clamp(28px, 7vw, 100px);
     border: 1px solid var(--line);
     border-radius: 10px;
     background:
@@ -244,7 +246,7 @@ header {
 
 .title {
     position: relative;
-    font-size: clamp(2.4rem, 8.8vw, 7.4rem);
+    font-size: clamp(2.4rem, 5.5vw, 4.9rem);
     font-weight: 800;
     line-height: 1.02;
     letter-spacing: -0.04em;
@@ -331,6 +333,64 @@ header {
     from {
         opacity: 0;
     }
+}
+
+/* preview of recent work: main.js cuts between the slides */
+.preview {
+    position: relative;
+    animation: fade-in 0.8s ease 0.9s both;
+}
+
+.preview-frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 44px;
+}
+
+.preview-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.preview-slide.is-on {
+    opacity: 1;
+}
+
+.preview-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px var(--line), 0 24px 50px rgba(0, 0, 0, 0.5);
+}
+
+.preview-slide figcaption {
+    position: absolute;
+    top: calc(100% + 13px);
+    left: 0;
+    font: 500 13px var(--mono);
+    color: var(--text);
+}
+
+.preview-toggle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    min-height: 32px;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--text);
+    font: 600 13px var(--sans);
+    cursor: pointer;
+}
+
+.preview-toggle:hover {
+    background: var(--panel-2);
 }
 
 /* audio waveform along the bottom of the frame */
@@ -627,6 +687,48 @@ p.desc {
     color: var(--muted);
 }
 
+/* featured projects: text across the top, one full-width image, the rest in a row below */
+.piece--feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+}
+
+.piece--feature .piece-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px clamp(28px, 6vw, 96px);
+}
+
+.piece--feature .piece-head h3 {
+    font-size: clamp(26px, 3.2vw, 42px);
+}
+
+.piece--feature p.desc {
+    margin-top: 0;
+}
+
+.lead {
+    width: 100%;
+}
+
+.lead img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.piece--feature .rail {
+    --rail-h: clamp(190px, 23vw, 320px);
+}
+
+.piece--feature .rail-nav {
+    padding-top: 0;
+}
+
+.piece--feature .rail-nav:not(:has(.rail-btn:enabled)) {
+    display: none;
+}
+
 /* ===== VIDEO ===== */
 #video {
     background: var(--panel);
@@ -647,6 +749,28 @@ p.desc {
     min-width: 0;
 }
 
+/* the two 3D pieces: tall posters with the text beside them */
+.video-grid--feature {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.video-grid--feature .video-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 28px);
+    align-items: end;
+}
+
+.video-grid--feature .video-embed {
+    aspect-ratio: 9 / 16;
+}
+
+.video-grid--feature .video-meta h3 {
+    font-size: clamp(19px, 2vw, 26px);
+    margin-bottom: 8px;
+}
+
 
 .video-embed {
     position: relative;
@@ -663,8 +787,8 @@ p.desc {
     display: grid;
     width: 100%;
     height: 100%;
-    padding: 0;
-    place-items: center;
+    padding: 12px;
+    place-items: end start;
     overflow: hidden;
     border: 0;
     background: #0D0E10;
@@ -708,8 +832,8 @@ p.desc {
 .video-play-icon {
     position: relative;
     display: grid;
-    width: 50px;
-    height: 50px;
+    width: 42px;
+    height: 42px;
     padding-left: 3px;
     place-items: center;
     border-radius: 50%;
@@ -1527,8 +1651,43 @@ footer .lede {
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1000px) {
+    .monitor {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 92px;
+    }
+
+    /* the stacked monitor is tall, so its guides use fixed insets instead of percentages */
+    .monitor-safe {
+        inset: 26px;
+    }
+
+    .hud-tl,
+    .hud-tr {
+        top: 42px;
+    }
+
+    .hud-bl,
+    .hud-br {
+        bottom: 42px;
+    }
+
+    .wave {
+        bottom: 36px;
+    }
+
+    .title {
+        font-size: clamp(2.4rem, 8.8vw, 5.3rem);
+    }
+
     .video-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .video-grid--feature .video-card {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        align-content: start;
+        gap: 0;
     }
 }
 
@@ -1544,6 +1703,10 @@ footer .lede {
 
     .piece {
         gap: 20px;
+    }
+
+    .piece--feature .piece-intro {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .rail-nav {
@@ -1583,7 +1746,23 @@ footer .lede {
 
     .monitor {
         min-height: 290px;
-        padding: 64px 22px 72px;
+        padding: 68px 22px 76px;
+    }
+
+    .monitor-safe {
+        inset: 14px;
+    }
+
+    .hud-tl {
+        top: 28px;
+    }
+
+    .hud-bl {
+        bottom: 28px;
+    }
+
+    .wave {
+        bottom: 22px;
     }
 
     .title {
@@ -1638,10 +1817,18 @@ footer .lede {
         font-size: 14px;
     }
 
+    .video-grid--feature .video-meta h3 {
+        font-size: 17px;
+    }
+
+    .video-play-button {
+        padding: 9px;
+    }
+
     .video-play-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 14px;
+        width: 36px;
+        height: 36px;
+        font-size: 13px;
     }
 
 
