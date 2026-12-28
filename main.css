@@ -1471,6 +1471,15 @@ footer .lede {
     border: 0;
 }
 
+/* 9:16 videos: sized so the player, close button and title fit the screen height */
+.video-viewer.is-vertical {
+    width: min(520px, calc(100vw - 16px), calc((100dvh - 200px) * 9 / 16 + 50px));
+}
+
+.is-vertical .video-player {
+    aspect-ratio: 9 / 16;
+}
+
 .video-viewer-title {
     margin-top: 16px;
     font-size: clamp(21px, 2.6vw, 28px);

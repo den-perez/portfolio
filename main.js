@@ -111,6 +111,7 @@ document.querySelectorAll('.video-play-button').forEach(button => {
         if (!videoViewer || !videoPlayer || !videoViewerTitle || !videoId || !title) return;
 
         videoViewerTitle.textContent = title;
+        videoViewer.classList.toggle('is-vertical', 'vertical' in button.dataset);
         videoViewer.showModal();
         videoPlayer.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
     });
