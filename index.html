@@ -111,12 +111,16 @@
       <div class="piece-intro">
       <div class="piece-head">
         <h3>Projects Map (TexDirt.com) — construction pipeline web app</h3>
-        <p class="piece-tag">Web app, API, database</p>
+        <p class="piece-tag">Web app, API, database, data automation</p>
       </div>
       <p class="desc">A live, installable map of construction projects at <a target="_blank" href="https://texdirt.com/?demo=1">TexDirt.com</a>.
         Runs on Cloudflare Workers with a Cloudflare D1 database and its own API, rebuilt from the original
         Google Sheets and Apps Script version. Users sign in with their Google account through Google Cloud OAuth. Color-blind-safe tier pins, search and filters, starred and
-        new-project tracking, in-map editing, dark mode, and a phone layout. Screenshots use fictional sample data.
+        new-project tracking, in-map editing, dark mode, and a phone layout.
+        Behind the map, 24 Python scripts on a weekly GitHub Actions schedule gather public permit and project records
+        from Texas cities and state agencies. They filter out projects that don't qualify, flag likely duplicates, and send the rest to a
+        review queue, so nothing reaches the map unchecked. Automated tests and a health check catch sources that fail or go stale.
+        Screenshots use fictional sample data.
       </p>
       </div>
       <button class="gallery-item lead" type="button">
@@ -532,6 +536,8 @@
             <li>JavaScript</li>
             <li>Google Apps Script</li>
             <li>Google Sheets automation</li>
+            <li>Python data automation</li>
+            <li>GitHub Actions (scheduled jobs, automated tests)</li>
             <li>Cloudflare Workers &amp; APIs</li>
             <li>Google Cloud (OAuth 2.0 sign-in, live Google reviews)</li>
             <li>Leaflet / web mapping</li>
